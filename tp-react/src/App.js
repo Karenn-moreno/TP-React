@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
 import Detalle from './Detalle';
+import Soporte from './Soporte';
 
 function App() {
 
@@ -8,10 +9,10 @@ const [pagina, setPagina] = useState("inicio");
 const [productoSeleccionado, setProductoSeleccionado] = useState(null); 
 const [searchTerm, setSearchTerm]= useState('');
 const articles =[
-  {id:1, title: "iPhone",content:"react es una biblioteca de javascript para contruir interfaces"},
-  {id:2, title:"MacBook", content:"framework progesicov dfdfdfdfdfdfd"},
-  {id:3, title: "AirPods" , content: "angular platoforma ssdksdkskkdaasdas"},
-  {id:4, title: "Accesorios" , content: "angular platoforma ssdksdkskkdaasdas"},
+  {id:1, title: "iPhone",content:"El iPhone combina un diseño elegante con un potente rendimiento y una cámara avanzada para capturar cada momento con precisión."},
+  {id:2, title:"MacBook", content:"La MacBook ofrece un rendimiento rápido, batería de larga duración y una pantalla Retina espectacular para trabajar o crear sin límites."},
+  {id:3, title: "AirPods" , content: "Los AirPods brindan una experiencia de sonido envolvente y conexión inalámbrica fluida con todos tus dispositivos Apple."},
+  {id:4, title: "Accesorios" , content: "Descubrí accesorios que complementan tu ecosistema Apple: fundas, cargadores, teclados y más."},
 ];
 
 const filteredArticles = articles.filter(article => 
@@ -27,7 +28,9 @@ article.content.toLowerCase().includes(searchTerm.toLowerCase())
   if (pagina === "detalle" && productoSeleccionado) {
   return <Detalle producto={productoSeleccionado} cambiarPagina={setPagina} />;
 }
-
+if (pagina === "soporte") {
+  return <Soporte cambiarPagina={setPagina} />;
+}
   return (
     <div className='contenedor'>
       <header >
@@ -37,7 +40,7 @@ article.content.toLowerCase().includes(searchTerm.toLowerCase())
       <ul className='nav-links'>
         <li><a href="#">Home</a></li>
         <li><a href="#">Accessories</a></li>
-        <li><a href="#">Support</a></li>
+        <li><a href="#" onClick={() => setPagina("soporte")}>Support</a></li>
 
       </ul>
       </nav>
@@ -107,7 +110,7 @@ article.content.toLowerCase().includes(searchTerm.toLowerCase())
       <h2>Mac does that.</h2>
       <p>See how easy it is to switch to Mac.</p>
       <a href="#">Learn more ›</a>
-      <img src="/Imagenes/MacBookAir.jpg" alt="Mac lineup" />
+      <img src="/Imagenes/MacBookAir2.jpg" alt="Mac lineup" />
     </div>
   </section>
 
