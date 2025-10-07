@@ -15,6 +15,10 @@ body {
     align-items: center;     
     padding: 20px;
 }
+.soporte-contenedor p{
+    font-size: 1.3rem;
+}
+
 
 .soporte-header {
     text-align: center;
@@ -29,13 +33,13 @@ body {
 }
 
 .soporte-header p {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     color: #515154;
     line-height: 1.5;
 }
 
-
 form {
+    margin-top: 40px;
     background: #fff;
     padding: 40px 50px;
     border-radius: 20px;
@@ -86,10 +90,10 @@ span {
 }
 
 .btn-soporte {
-  display: flex;           /* activa flexbox */
-  justify-content: center; /* centra horizontalmente */
-  gap: 20px;               /* espacio entre botones */
-  margin-top: 50px;        /* aumenta el espacio respecto al formulario */
+    display: flex;           
+    justify-content: center; 
+    gap: 20px;               
+    margin-top: 50px;        
 }
 button {
     background: #0071e3;

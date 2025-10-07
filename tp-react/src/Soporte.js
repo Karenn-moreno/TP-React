@@ -1,6 +1,6 @@
 import React from "react";
 import Formulario from "./Formulario";
-import "./Soporte.css";
+import "./Formulario.css";
 
 const Soporte = ({ cambiarPagina }) => {
   return (
@@ -11,7 +11,7 @@ const Soporte = ({ cambiarPagina }) => {
         Completá el siguiente formulario y te contactaremos a la brevedad.
       </p>
       <Formulario />
-     <div className="btn-soporte">
+    <div className="btn-soporte">
       <button 
         className="volver-btn"
         onClick={() => cambiarPagina("inicio")}

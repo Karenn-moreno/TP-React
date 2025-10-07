@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './App.css';
 import Detalle from './Detalle';
 import Soporte from './Soporte';
+import GaleriaAccesorios from './Accesorios';
+
 
 function App() {
 
@@ -28,6 +30,19 @@ article.content.toLowerCase().includes(searchTerm.toLowerCase())
   if (pagina === "detalle" && productoSeleccionado) {
   return <Detalle producto={productoSeleccionado} cambiarPagina={setPagina} />;
 }
+if (pagina === "accesorios") {
+  const accesorios = [
+    { id: 1, nombre: "Funda", descripcion: "Funda protectora",  imagen: "/Imagenes/funda.png" },
+    { id: 2, nombre: "Cargador", descripcion: "Cargador rápido",  imagen: "/Imagenes/cargador.png" },
+    { id: 3, nombre: "Audífonos", descripcion: "Inalámbricos",  imagen: "/Imagenes/airPods.jpg" },
+    { id: 4, nombre: "SportBand", descripcion: "Ligera y Resistente", imagen: "/Imagenes/sportBand.jpg" }
+  ];
+
+   return <GaleriaAccesorios accesorios={accesorios} cambiarPagina={setPagina} />;
+}
+
+
+
 if (pagina === "soporte") {
   return <Soporte cambiarPagina={setPagina} />;
 }
@@ -38,9 +53,9 @@ if (pagina === "soporte") {
       </header>
       <nav id='navbar'>
       <ul className='nav-links'>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Accessories</a></li>
-        <li><a href="#" onClick={() => setPagina("soporte")}>Support</a></li>
+        <li><a href="#">Hogar</a></li>
+        <li> <a href="#" onClick={() => setPagina("accesorios")}>Accesorios</a></li>
+        <li><a href="#" onClick={() => setPagina("soporte")}>Soporte</a></li>
 
       </ul>
       </nav>
@@ -81,13 +96,13 @@ if (pagina === "soporte") {
       <img src="/Imagenes/iphone17v.jpg" alt="iphone17vpro" className="imagen-producto" />
       <h3>iPhone 17</h3>
       <p>Diseño elegante y cámara mejorada.</p>
-      <button className="det-btn" onClick={() => alert("Mostrando detalles del producto")}>Ver más detalles</button>
+      <button className="det-btn" onClick={() => verDetalle({nombre: "iPhone17"})}>Ver más detalles</button>
     </div>
     <div className="producto">
-      <img src="/Imagenes/iphone-17perfil.jpg" alt="iphone17perfil" className="imagen-producto" />
-      <h3>iPhone 17 Perfil</h3>
+      <img src="/Imagenes/iphone16.jpg" alt="iphone16" className="imagen-producto" />
+      <h3>iPhone 16 </h3>
       <p>Ligero, potente y con acabados brillantes.</p>
-      <button className="det-btn" onClick={() => alert("Mostrando detalles del producto")}>Ver más detalles</button>
+      <button className="det-btn" onClick={() => verDetalle({nombre: "iPhone16"})}>Ver más detalles</button>
     </div>
   </div>
 
@@ -95,25 +110,26 @@ if (pagina === "soporte") {
   <video src="/Videos/videoInicio.mp4" autoPlay muted loop className="video-producto" />
 
   {/* Bloques debajo del video */}
-  <section className="contenedor-bloques">
-    <div className="bloque">
-      <h2>Give us the old. Save on the new.</h2>
-      <p>
-        With Apple Trade In, you can get a great value for your current device and apply it toward a new one.
-        If your device isn’t eligible for credit, we’ll recycle it for free.
-      </p>
-      <a href="#">See what your device is worth ›</a>
-      <img src="/Imagenes/MacBookAir.jpg" alt="Mac Trade In" />
-    </div>
+<section className="contenedor-bloques">
+  <div className="bloque">
+    <h2>Cambia tu viejo dispositivo y ahorra en el nuevo</h2>
+    <p>
+      Con Apple Trade In, recibe un excelente valor por tu dispositivo actual y úsalo para tu nueva MacBook.
+      Si tu dispositivo no es elegible, lo reciclaremos de forma gratuita.
+    </p>
+    <a href="#">Descubre cuánto vale tu dispositivo ›</a>
+    <img src="/Imagenes/MacBookAir.jpg" alt="Apple Trade In MacBook" />
+  </div>
 
-    <div className="bloque">
-      <h2>Mac does that.</h2>
-      <p>See how easy it is to switch to Mac.</p>
-      <a href="#">Learn more ›</a>
-      <img src="/Imagenes/MacBookAir2.jpg" alt="Mac lineup" />
-    </div>
-  </section>
-
+  <div className="bloque">
+    <h2>La MacBook que estabas esperando</h2>
+    <p>
+      Rendimiento rápido, diseño ligero y batería que dura todo el día. Cambiar a Mac nunca fue tan fácil.
+    </p>
+    <a href="#">Conoce más ›</a>
+    <img src="/Imagenes/MacBookAir2.jpg" alt="MacBook línea completa" />
+  </div>
+</section>
 </main>
       <footer>
         <p>&copy; 2025 Karen Moreno-Todos los derechos reservados</p>
